@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Questions and ideas
+    url: https://github.com/SenNath/jumpstart/discussions
+    about: Ask for help or share what you are building.
   - name: Private security report
-    url: https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories
+    url: https://github.com/SenNath/jumpstart/security/advisories/new
     about: Use a private security advisory for vulnerabilities.

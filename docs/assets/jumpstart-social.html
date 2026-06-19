@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jumpstart launch card</title>
+  <style>
+    :root {
+      --ink: #0f1313;
+      --panel: #171c1b;
+      --panel-2: #1e2523;
+      --line: #36413e;
+      --paper: #f3f5ef;
+      --muted: #a8b3ae;
+      --green: #63df91;
+      --amber: #ffc866;
+      --cyan: #70d7e4;
+      --coral: #ff8b78;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body { overflow: hidden; background: var(--ink); color: var(--paper); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .canvas { position: relative; width: 1600px; height: 900px; padding: 64px 72px; background-color: var(--ink); background-image: linear-gradient(#1b2220 1px, transparent 1px), linear-gradient(90deg, #1b2220 1px, transparent 1px); background-size: 48px 48px; }
+    .top { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 18px; }
+    .mark { position: relative; width: 58px; height: 58px; border-radius: 8px; background: var(--green); color: var(--ink); font: 900 34px/58px ui-monospace, SFMono-Regular, Menlo, monospace; text-align: center; }
+    .mark::after { content: ""; position: absolute; top: -8px; right: -8px; width: 18px; height: 18px; border-top: 3px solid var(--amber); border-right: 3px solid var(--amber); }
+    .wordmark { font-size: 34px; font-weight: 760; letter-spacing: 0; }
+    .oss { padding: 9px 13px; border: 1px solid #53605c; border-radius: 6px; color: var(--muted); font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: #131817; }
+    h1 { width: 1120px; margin: 62px 0 20px; font-size: 68px; line-height: 1.04; letter-spacing: 0; font-weight: 760; }
+    h1 span { color: var(--green); }
+    .subtitle { width: 900px; margin: 0; color: #bdc7c2; font-size: 23px; line-height: 1.5; }
+    .dashboard { position: absolute; left: 72px; right: 72px; bottom: 66px; height: 342px; border: 1px solid var(--line); border-radius: 8px; background: #121716; overflow: hidden; box-shadow: 16px 18px 0 #080b0b; }
+    .dash-head { height: 66px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid var(--line); background: var(--panel); }
+    .dash-product { display: flex; align-items: center; gap: 11px; font-weight: 680; }
+    .mini-mark { width: 28px; height: 28px; border-radius: 5px; background: var(--green); color: var(--ink); font: 850 17px/28px ui-monospace, SFMono-Regular, Menlo, monospace; text-align: center; }
+    .tracked { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 13px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .dash-body { display: grid; grid-template-columns: 1.25fr 1fr; height: 276px; }
+    .loop { padding: 26px 26px 24px; border-right: 1px solid var(--line); }
+    .label { color: var(--muted); font: 650 12px ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; }
+    .stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; margin-top: 18px; }
+    .stage { position: relative; height: 116px; padding: 16px 13px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+    .stage::after { content: ">"; position: absolute; right: -9px; top: 47px; z-index: 2; color: #67736f; font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .stage:last-child::after { display: none; }
+    .stage-num { color: var(--cyan); font: 650 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .stage-name { margin-top: 18px; font-size: 15px; font-weight: 680; }
+    .stage-state { margin-top: 8px; color: var(--muted); font-size: 11px; }
+    .proof { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+    .proof span { padding: 9px 11px; border-left: 3px solid var(--green); background: var(--panel-2); color: #c8d0cc; font-size: 12px; }
+    .signals { padding: 26px; }
+    .signal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 18px; }
+    .signal { min-height: 82px; padding: 15px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+    .signal strong { display: block; font-size: 14px; }
+    .signal p { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+    .signal:nth-child(1) { border-top-color: var(--green); }
+    .signal:nth-child(2) { border-top-color: var(--amber); }
+    .signal:nth-child(3) { border-top-color: var(--cyan); }
+    .signal:nth-child(4) { border-top-color: var(--coral); }
+  </style>
+</head>
+<body>
+  <main class="canvas">
+    <div class="top">
+      <div class="brand"><span class="mark">J</span><span class="wordmark">Jumpstart</span></div>
+      <span class="oss">OPEN SOURCE · APACHE-2.0</span>
+    </div>
+    <h1>Turn a product idea into <span>shipped software.</span></h1>
+    <p class="subtitle">A product-neutral implementation harness for coding agents, with human gates, fresh evidence, and a dashboard that never hand-waves progress.</p>
+    <section class="dashboard" aria-label="Jumpstart workflow dashboard preview">
+      <div class="dash-head">
+        <div class="dash-product"><span class="mini-mark">J</span>Implementation control room</div>
+        <div class="tracked"><span class="dot"></span>generated from tracked state</div>
+      </div>
+      <div class="dash-body">
+        <div class="loop">
+          <div class="label">Agent delivery loop · product-defined roadmap</div>
+          <div class="stages">
+            <div class="stage"><div class="stage-num">01</div><div class="stage-name">Brief</div><div class="stage-state">clarify outcome</div></div>
+            <div class="stage"><div class="stage-num">02</div><div class="stage-name">Plan</div><div class="stage-state">derive phases</div></div>
+            <div class="stage"><div class="stage-num">03</div><div class="stage-name">Build</div><div class="stage-state">isolated PRs</div></div>
+            <div class="stage"><div class="stage-num">04</div><div class="stage-name">Verify</div><div class="stage-state">fresh evidence</div></div>
+            <div class="stage"><div class="stage-num">05</div><div class="stage-name">Ship</div><div class="stage-state">live behavior</div></div>
+          </div>
+          <div class="proof"><span>Deterministic Spec Author</span><span>Append-only run ledger</span></div>
+        </div>
+        <div class="signals">
+          <div class="label">Built for serious delivery</div>
+          <div class="signal-grid">
+            <div class="signal"><strong>Human gates</strong><p>Dependencies, spend, schemas, deploys, and production data.</p></div>
+            <div class="signal"><strong>Any product</strong><p>The user and agent decide every phase from the actual brief.</p></div>
+            <div class="signal"><strong>Evidence first</strong><p>Tests, scenarios, browser checks, and live URL verification.</p></div>
+            <div class="signal"><strong>Clean handoffs</strong><p>Tracked state lets the next agent continue without guesswork.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

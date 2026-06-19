@@ -69,10 +69,10 @@ Status: initialized
 
 The agent must clarify these before the first product implementation task.
 
-## Phase 0 Exit Gate
+## Roadmap Design
 
-The success flow runs locally with deterministic fixtures, CI, a Tier-0
-scenario, fresh evidence, and no unapproved external spend.
+The agent and user must derive the phase count, phase names, tasks, and exit
+gates from this brief. Jumpstart does not prescribe a fixed phase model.
 """
     (root / "docs/implementation/00_product_brief.md").write_text(
         brief, encoding="utf-8"

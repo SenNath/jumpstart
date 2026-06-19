@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-H7lhPONR5fFein70CbHMQu2XIo6yQm76JhcbcvlJNuA='; script-src 'sha256-ZZHutI9xrCBXfCO5X/t2t+WfVX/YScOvrPQXNVXvJgs='; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-B2VPgdBTUKE1MFhHpAebfHsCDUXbD9k4OLlz2GHhkcU='; script-src 'sha256-+v4gsJtIgfkylkhYIcdyB4umF7xA8Idu8+XSBGLb/OM='; img-src data:; base-uri 'none'; form-action 'none'">
   <title>Jumpstart Delivery Dashboard</title>
   <style>
     :root {
@@ -24,6 +24,9 @@
     header { border-bottom: 1px solid var(--line); background: #121616; }
     .shell { width: min(1440px, 100%); margin: 0 auto; padding: 20px 28px; }
     .brand { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .identity { display: flex; align-items: center; gap: 13px; }
+    .mark { position: relative; width: 38px; height: 38px; flex: 0 0 38px; border: 1px solid #45514e; border-radius: 7px; background: var(--green); color: #101313; font: 800 22px/36px ui-monospace, SFMono-Regular, Menlo, monospace; text-align: center; }
+    .mark::after { content: ""; position: absolute; right: -5px; top: -5px; width: 10px; height: 10px; border-top: 2px solid var(--amber); border-right: 2px solid var(--amber); }
     .brand h1 { margin: 0; font-size: 24px; letter-spacing: 0; }
     .brand p { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
     .state { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 13px; }
@@ -38,6 +41,9 @@
     .section-head h2 { margin: 0; font-size: 18px; }
     .section-head span { color: var(--muted); font-size: 13px; }
     .phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; align-items: start; }
+    .roadmap-empty { grid-column: 1 / -1; min-height: 180px; padding: 34px; border: 1px dashed #46514f; border-radius: 8px; background: var(--panel); display: grid; place-content: center; text-align: center; }
+    .roadmap-empty strong { font-size: 17px; }
+    .roadmap-empty p { max-width: 600px; margin: 9px auto 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
     .phase { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); overflow: hidden; }
     .phase-head { padding: 14px 15px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; background: var(--panel-2); }
     .phase-name { font-weight: 650; }
@@ -72,18 +78,18 @@
 <body>
   <header>
     <div class="shell brand">
-      <div><h1 id="product-name"></h1><p>Jumpstart implementation harness</p></div>
+      <div class="identity"><span class="mark" aria-hidden="true">J</span><div><h1 id="product-name"></h1><p>Jumpstart implementation harness</p></div></div>
       <div class="state"><span class="state-dot"></span><span>generated from tracked state</span></div>
     </div>
   </header>
   <main class="shell">
     <section class="stats" id="stats" aria-label="Delivery summary"></section>
-    <div class="section-head"><h2>Phase Delivery</h2><span>Backlog to verified shipment</span></div>
+    <div class="section-head"><h2>Phase Delivery</h2><span>Your product defines its phases</span></div>
     <section class="phases" id="phases"></section>
     <div class="section-head"><h2>Human User Tests</h2><span>Required before phase close</span></div>
     <div class="table-wrap"><table><thead><tr><th>Task</th><th>Test</th><th>Prerequisites</th><th>Expected Result</th></tr></thead><tbody id="user-tests"></tbody></table></div>
   </main>
-  <script id="jumpstart-data" type="application/json">{"phases":[{"id":"0","shipped":0,"tasks":[{"id":"T-001","pr":"","priority":"P0","status":"Backlog","title":"Translate the product brief into architecture and acceptance boundaries","user_test":false},{"id":"T-002","pr":"","priority":"P0","status":"Backlog","title":"Establish CI, test pyramid, and Tier-0 scenario runner","user_test":false},{"id":"T-003","pr":"","priority":"P0","status":"Backlog","title":"Build the first end-to-end vertical slice with fake fixtures","user_test":false}],"title":"Foundations"},{"id":"1","shipped":0,"tasks":[{"id":"T-100","pr":"","priority":"P0","status":"Backlog","title":"Replace with the first product-specific core capability","user_test":false},{"id":"T-101","pr":"","priority":"P0","status":"Backlog","title":"Replace with the second product-specific core capability","user_test":false},{"id":"T-102","pr":"","priority":"P1","status":"Backlog","title":"Add customer-visible error states and recovery paths","user_test":false}],"title":"Core Product"},{"id":"2","shipped":0,"tasks":[{"id":"T-200","pr":"","priority":"P0","status":"Backlog","title":"Replace with product-specific retrieval, feedback, or integration value","user_test":false},{"id":"T-201","pr":"","priority":"P0","status":"Backlog","title":"Publish external documentation and a reproducible quickstart","user_test":false}],"title":"Productized Value"},{"id":"3","shipped":0,"tasks":[{"id":"T-300","pr":"","priority":"P0","status":"Backlog","title":"Enforce tenant and project isolation","user_test":false},{"id":"T-301","pr":"","priority":"P0","status":"Backlog","title":"Implement role-based authorization and audit logs","user_test":false},{"id":"T-302","pr":"","priority":"P0","status":"Backlog","title":"Harden secrets, deployment profiles, and cost controls","user_test":false}],"title":"Secure Multi-Customer"},{"id":"4","shipped":0,"tasks":[{"id":"T-400","pr":"","priority":"P0","status":"Backlog","title":"Define and prove production SLOs and capacity targets","user_test":false},{"id":"T-401","pr":"","priority":"P0","status":"Backlog","title":"Exercise backup, restore, migration, and incident runbooks","user_test":false}],"title":"Production Scale"}],"project":{"idea":"Run jumpstart init or describe the product to an agent.","name":"Uninitialized Product","slug":"uninitialized-product","success_flow":"","target_user":""},"schema_version":1,"summary":{"in_progress":0,"ready":0,"shipped":0,"total_tasks":13,"user_tests":0},"user_tests":{}}</script>
+  <script id="jumpstart-data" type="application/json">{"phases":[],"project":{"idea":"Run jumpstart init or describe the product to an agent.","name":"Uninitialized Product","slug":"uninitialized-product","success_flow":"","target_user":""},"schema_version":1,"summary":{"in_progress":0,"ready":0,"shipped":0,"total_tasks":0,"user_tests":0},"user_tests":{}}</script>
   <script>
     "use strict";
     const data = JSON.parse(document.getElementById("jumpstart-data").textContent);
@@ -102,6 +108,12 @@
       stats.append(item);
     }
     const phases = document.getElementById("phases");
+    if (!data.phases.length) {
+      const empty = node("div", "roadmap-empty");
+      empty.append(node("strong", "", "Your product roadmap starts with the brief"));
+      empty.append(node("p", "", "No phases are preset. Your agent will derive the right number of phases, outcomes, and exit gates from your users, scope, risks, and deployment needs."));
+      phases.append(empty);
+    }
     for (const phase of data.phases) {
       const section = node("section", "phase");
       const head = node("div", "phase-head");
