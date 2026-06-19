@@ -1,5 +1,7 @@
 # Jumpstart
 
+![Jumpstart: turn a product idea into shipped software](docs/assets/jumpstart-social.png)
+
 Jumpstart turns a product idea into a disciplined, agent-driven delivery loop.
 Clone the repository, open an AI coding agent at the root, and describe what you
 want to build. The agent is guided to clarify the brief, request only the tools
@@ -15,7 +17,7 @@ choices: gates, evidence, state, automation, and handoffs.
 - An `AGENTS.md` entrypoint that works with Codex, Claude Code, Cursor, Aider,
   and other agents that honor repository instructions.
 - Interactive product bootstrap and tool-access discovery.
-- A phase roadmap with a deterministic Ready queue.
+- A product-derived phase roadmap with a deterministic Ready queue.
 - A scheduled Spec Author that opens reviewable task-spec PRs.
 - Human gates for paid APIs, dependencies, schema migrations, deployment
   configuration, and production data.
@@ -71,8 +73,9 @@ idea -> brief -> phased roadmap -> Ready task -> spec -> isolated branch
 ```
 
 1. `jumpstart init` records the product brief and required tool surfaces.
-2. The agent refines `docs/implementation/03_roadmap.md` into product-specific
-   vertical slices.
+2. The agent creates `docs/implementation/03_roadmap.md` from the brief. The
+   product determines how many phases exist, what they are called, and which
+   observable exit gate closes each one; Jumpstart supplies no fixed sequence.
 3. `jumpstart spec-author` keeps a small Ready queue without reopening tasks
    that are deliberately deferred behind a human gate.
 4. The Builder ships one task per PR. Every task includes fresh test evidence
@@ -104,6 +107,10 @@ enable "Allow GitHub Actions to create and approve pull requests." Protect
 `main` with the `ci`, `dashboard-drift-guard`, and `codeql` checks. Scheduled
 and ship-sync workflows remain idle while `.harness/config.json` is
 uninitialized.
+
+The four workflow stages shown in launch artwork describe the delivery loop,
+not a fixed four-phase product roadmap. Every initialized project gets its own
+roadmap based on its users, risk, scope, and deployment needs.
 
 ## Security Model
 

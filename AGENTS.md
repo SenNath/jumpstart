@@ -19,8 +19,9 @@ If `initialized` is `false`:
    observability, database, design, or communication connectors when justified.
 5. Record required and optional surfaces in `.harness/config.json`; never store
    credentials, tokens, account IDs, cookies, or secret values.
-6. Refine `docs/implementation/03_roadmap.md` into product-specific vertical
-   slices before writing product code.
+6. Create `docs/implementation/03_roadmap.md` from the brief before writing
+   product code. Decide the phase count, names, tasks, and observable exit
+   gates from this product; Jumpstart intentionally provides no default phases.
 
 If `initialized` is `true`, pick the highest-priority Ready task whose
 dependencies and human gates are satisfied.
