@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src '__STYLE_HASH__'; script-src '__SCRIPT_HASH__'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Jumpstart Delivery Dashboard</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101313;
+      --panel: #171b1b;
+      --panel-2: #1d2222;
+      --line: #303838;
+      --text: #f0f3ef;
+      --muted: #9ca7a3;
+      --green: #57d68d;
+      --amber: #f4bd62;
+      --coral: #f0806c;
+      --cyan: #61c5d4;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    header { border-bottom: 1px solid var(--line); background: #121616; }
+    .shell { width: min(1440px, 100%); margin: 0 auto; padding: 20px 28px; }
+    .brand { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand h1 { margin: 0; font-size: 24px; letter-spacing: 0; }
+    .brand p { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+    .state { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 13px; }
+    .state-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(87,214,141,.12); }
+    main { padding-bottom: 56px; }
+    .stats { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 22px 0; }
+    .stat { min-height: 92px; padding: 16px; background: var(--panel); border-right: 1px solid var(--line); }
+    .stat:last-child { border-right: 0; }
+    .stat-label { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+    .stat-value { display: block; margin-top: 8px; font: 600 28px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 30px 0 12px; }
+    .section-head h2 { margin: 0; font-size: 18px; }
+    .section-head span { color: var(--muted); font-size: 13px; }
+    .phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; align-items: start; }
+    .phase { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); overflow: hidden; }
+    .phase-head { padding: 14px 15px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; background: var(--panel-2); }
+    .phase-name { font-weight: 650; }
+    .phase-count { color: var(--muted); font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .tasks { display: grid; gap: 1px; background: var(--line); }
+    .task { background: var(--panel); padding: 13px 14px; min-height: 92px; }
+    .task-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .task-id { color: var(--cyan); font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .task-title { margin-top: 9px; font-size: 14px; line-height: 1.35; }
+    .meta { margin-top: 10px; display: flex; gap: 8px; color: var(--muted); font-size: 11px; }
+    .pill { display: inline-flex; align-items: center; min-height: 22px; padding: 2px 7px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; }
+    .status-shipped { color: var(--green); border-color: rgba(87,214,141,.4); }
+    .status-ready { color: var(--amber); border-color: rgba(244,189,98,.4); }
+    .status-in-progress, .status-in-review { color: var(--cyan); border-color: rgba(97,197,212,.4); }
+    .status-blocked { color: var(--coral); border-color: rgba(240,128,108,.4); }
+    .table-wrap { border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: var(--panel); font-size: 13px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); background: var(--panel-2); font-size: 11px; text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
+    .empty { padding: 24px; color: var(--muted); text-align: center; }
+    code { color: var(--cyan); }
+    @media (max-width: 800px) {
+      .shell { padding: 18px 14px; }
+      .brand { align-items: flex-start; flex-direction: column; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat { border-bottom: 1px solid var(--line); }
+      .phases { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell brand">
+      <div><h1 id="product-name"></h1><p>Jumpstart implementation harness</p></div>
+      <div class="state"><span class="state-dot"></span><span>generated from tracked state</span></div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="stats" id="stats" aria-label="Delivery summary"></section>
+    <div class="section-head"><h2>Phase Delivery</h2><span>Backlog to verified shipment</span></div>
+    <section class="phases" id="phases"></section>
+    <div class="section-head"><h2>Human User Tests</h2><span>Required before phase close</span></div>
+    <div class="table-wrap"><table><thead><tr><th>Task</th><th>Test</th><th>Prerequisites</th><th>Expected Result</th></tr></thead><tbody id="user-tests"></tbody></table></div>
+  </main>
+  <script id="jumpstart-data" type="application/json">__JUMPSTART_DATA__</script>
+  <script>
+    "use strict";
+    const data = JSON.parse(document.getElementById("jumpstart-data").textContent);
+    const node = (tag, className, text) => {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text !== undefined) element.textContent = String(text);
+      return element;
+    };
+    document.getElementById("product-name").textContent = data.project.name;
+    const stats = document.getElementById("stats");
+    for (const [label, value] of Object.entries(data.summary)) {
+      const item = node("div", "stat");
+      item.append(node("span", "stat-label", label.replaceAll("_", " ")));
+      item.append(node("strong", "stat-value", value));
+      stats.append(item);
+    }
+    const phases = document.getElementById("phases");
+    for (const phase of data.phases) {
+      const section = node("section", "phase");
+      const head = node("div", "phase-head");
+      head.append(node("span", "phase-name", `Phase ${phase.id} · ${phase.title}`));
+      head.append(node("span", "phase-count", `${phase.shipped}/${phase.tasks.length} shipped`));
+      section.append(head);
+      const tasks = node("div", "tasks");
+      for (const task of phase.tasks) {
+        const card = node("article", "task");
+        const top = node("div", "task-top");
+        top.append(node("span", "task-id", task.id));
+        const statusClass = `pill status-${task.status.toLowerCase().replaceAll(" ", "-")}`;
+        top.append(node("span", statusClass, task.status));
+        card.append(top);
+        card.append(node("div", "task-title", task.title));
+        const meta = node("div", "meta");
+        meta.append(node("span", "", task.priority));
+        meta.append(node("span", "", task.user_test ? "user test ready" : "user test pending"));
+        card.append(meta);
+        tasks.append(card);
+      }
+      section.append(tasks);
+      phases.append(section);
+    }
+    const tbody = document.getElementById("user-tests");
+    const entries = Object.entries(data.user_tests);
+    if (!entries.length) {
+      const row = node("tr");
+      const cell = node("td", "empty", "No user tests registered yet.");
+      cell.colSpan = 4;
+      row.append(cell);
+      tbody.append(row);
+    } else {
+      for (const [taskId, test] of entries) {
+        const row = node("tr");
+        row.append(node("td", "task-id", taskId));
+        row.append(node("td", "", test.title));
+        row.append(node("td", "", (test.prerequisites || []).join(" · ") || "None"));
+        row.append(node("td", "", test.expected_result));
+        tbody.append(row);
+      }
+    }
+  </script>
+</body>
+</html>

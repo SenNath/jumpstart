@@ -1,0 +1,88 @@
+name: spec-author
+
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      ready_target:
+        description: "Number of Ready tasks to maintain"
+        required: false
+        default: "3"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: spec-author
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - name: Gate on initialized product
+        id: configured
+        run: |
+          initialized=$(python -c 'import json; print(str(json.load(open(".harness/config.json"))["initialized"]).lower())')
+          if [ "$initialized" != "true" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Product is not initialized; Spec Author is idle."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deduplicate open Spec Author PRs
+        if: steps.configured.outputs.skip != 'true'
+        id: dedup
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count=$(gh pr list --state open --json headRefName \
+            --jq '[.[] | select(.headRefName | startswith("spec-author/"))] | length')
+          if [ "$count" -gt 0 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::An open spec-author PR already exists; skipping."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Draft Ready queue
+        if: steps.configured.outputs.skip != 'true' && steps.dedup.outputs.skip != 'true'
+        env:
+          READY_TARGET: ${{ inputs.ready_target || '3' }}
+        run: |
+          case "$READY_TARGET" in
+            ''|*[!0-9]*) echo "ready_target must be an integer"; exit 2 ;;
+          esac
+          PYTHONPATH=src python -m jumpstart spec-author --target "$READY_TARGET"
+          PYTHONPATH=src python -m jumpstart check-dashboard
+      - name: Open draft PR
+        if: steps.configured.outputs.skip != 'true' && steps.dedup.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo "::notice::Ready queue is full; no draft required."
+            exit 0
+          fi
+          branch="spec-author/$(date -u +%Y%m%dT%H%M%SZ)"
+          git config user.name "jumpstart-spec-author"
+          git config user.email "jumpstart-spec-author@users.noreply.github.com"
+          git switch -c "$branch"
+          git add docs/implementation/03_roadmap.md \
+                  docs/implementation/tasks \
+                  docs/implementation/dashboard.html
+          git commit -m "chore(specs): draft Ready queue"
+          git push --set-upstream origin "$branch"
+          gh pr create --draft --base main --head "$branch" \
+            --title "Spec Author: Ready-queue refill" \
+            --body "Deterministic Spec Author refill. Review task outcomes, gates, scope, and acceptance criteria before merging."

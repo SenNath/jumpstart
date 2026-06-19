@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "initialized": false,
+  "project": {
+    "name": "Uninitialized Product",
+    "slug": "uninitialized-product",
+    "idea": "Run jumpstart init or describe the product to an agent.",
+    "target_user": "",
+    "success_flow": ""
+  },
+  "task_prefix": "T",
+  "ready_queue_target": 3,
+  "default_autonomy": "medium",
+  "deployment": {
+    "enabled": false,
+    "provider": "",
+    "live_url": ""
+  },
+  "tools": {
+    "git": "required",
+    "github": "recommended",
+    "browser": "required_for_ui",
+    "deployment_cli": "required_when_enabled",
+    "observability": "optional",
+    "database": "optional",
+    "design": "optional"
+  }
+}

@@ -1,0 +1,2 @@
+# One task ID per line. Spec Author will not promote these Backlog rows.
+# Remove an ID only after its recorded human gate is approved.
