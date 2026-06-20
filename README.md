@@ -25,6 +25,8 @@ choices: gates, evidence, state, automation, and handoffs.
   mandatory human user-test entry.
 - Tier-0 scenario contracts and a two-stage review loop.
 - An append-only, hash-chained agent-run ledger.
+- Factory-health reporting for cycle time, review volume, off-ramps, and
+  factory applicability.
 - Automatic ship sync after a `T-NNN:` squash commit lands on `main`.
 - A deterministic, offline dashboard with a CI drift guard.
 - Security and secret scanning that runs locally and in CI.
@@ -58,6 +60,7 @@ You can also bootstrap directly:
 jumpstart init --name "My Product" --idea "A concise product brief"
 make dashboard
 make check
+make factory-report
 ```
 
 Open `docs/implementation/dashboard.html` in a browser to inspect delivery

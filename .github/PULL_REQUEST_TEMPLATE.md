@@ -28,3 +28,9 @@
 ## User Test
 
 - Registry entry: `T-NNN`
+
+## Factory Feedback
+
+- Substantive review corrections:
+- Off-ramp required: no / yes — reason:
+- Contract or harness refinement candidate:

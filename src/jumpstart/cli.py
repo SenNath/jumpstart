@@ -9,6 +9,7 @@ from .audit import audit_repository
 from .config import find_root, load_config
 from .dashboard import check_dashboard, regenerate_dashboard
 from .doctor import run_doctor
+from .factory_health import factory_report
 from .initializer import initialize
 from .ledger import append_record, verify_ledger
 from .scenarios import validate_scenarios
@@ -141,8 +142,20 @@ def command_record_run(args: argparse.Namespace) -> int:
         "status": args.status,
         "evidence": args.evidence or [],
     }
+    if args.stage:
+        event["stage"] = args.stage
+    if args.reason:
+        event["reason"] = args.reason
+    if args.status == "off_ramp" and not args.reason:
+        raise ValueError("off_ramp records require --reason")
     digest = append_record(root / ".harness/runs.jsonl", event)
     print(f"recorded {digest}")
+    return 0
+
+
+def command_factory_report(args: argparse.Namespace) -> int:
+    report = factory_report(_root(args) / ".harness/runs.jsonl")
+    print(json.dumps(report, indent=2, sort_keys=True))
     return 0
 
 
@@ -234,7 +247,14 @@ def parser() -> argparse.ArgumentParser:
     record.add_argument("--actor", required=True)
     record.add_argument("--status", required=True)
     record.add_argument("--evidence", action="append")
+    record.add_argument("--stage")
+    record.add_argument("--reason")
     record.set_defaults(handler=command_record_run)
+
+    report = subparsers.add_parser(
+        "factory-report", help="report cycle time, review volume, and off-ramps"
+    )
+    report.set_defaults(handler=command_factory_report)
 
     verify = subparsers.add_parser("verify-ledger", help="verify the run ledger chain")
     verify.set_defaults(handler=command_verify_ledger)

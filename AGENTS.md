@@ -78,6 +78,19 @@ The PR body must include:
 - rollback procedure;
 - gates requested or explicitly not needed.
 
+## Factory Learning Loop
+
+Record `task_started`, each substantive `review_feedback`, `off_ramp`, and
+`shipped` event with `jumpstart record-run`. An off-ramp means the request left
+the autonomous path for manual handling and must include a reason. Run
+`jumpstart factory-report` at phase boundaries to inspect cycle time, review
+volume, and factory applicability.
+
+Repeated review corrections or off-ramp reasons are contract-refinement
+candidates. Aggregate them into a normal human-reviewed PR against `AGENTS.md`,
+the relevant module contract, tests, or scaffolding. Never let generated
+feedback rewrite contracts or lower gates automatically.
+
 ## Working With Tools
 
 Use connected tools directly when access exists. Do not ask a human to paste
