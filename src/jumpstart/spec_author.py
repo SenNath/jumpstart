@@ -107,6 +107,12 @@ Add `{row.task_id}` to `docs/implementation/user_test_registry.json`.
 ## Escalations
 
 ## Post-Mortem
+
+### Factory feedback
+
+- Substantive review corrections: none
+- Off-ramp: none
+- Contract refinement candidate: none
 """
 
 
