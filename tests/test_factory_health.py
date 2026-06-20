@@ -44,6 +44,13 @@ class FactoryHealthTests(unittest.TestCase):
         self.assertIsNone(report["median_cycle_seconds"])
         self.assertIsNone(report["factory_applicability_pct"])
 
+    def test_shipped_without_start_counts_without_inventing_cycle_time(self) -> None:
+        report = summarize_factory_records(
+            [record("2026-06-20T12:00:00+00:00", "T-003", "shipped")]
+        )
+        self.assertEqual(report["tasks_shipped"], 1)
+        self.assertIsNone(report["median_cycle_seconds"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -36,6 +36,7 @@ def summarize_factory_records(records: list[dict[str, Any]]) -> dict[str, Any]:
             state["started_at"] = state["started_at"] or recorded_at
         elif status == "shipped" and isinstance(recorded_at, str):
             state["shipped_at"] = recorded_at
+            state["shipped"] = True
         elif status == "review_feedback":
             review_feedback += 1
         elif status == "off_ramp":
@@ -55,7 +56,7 @@ def summarize_factory_records(records: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "schema_version": 1,
         "tasks_observed": task_count,
-        "tasks_shipped": len(cycle_seconds),
+        "tasks_shipped": sum(bool(state.get("shipped")) for state in tasks.values()),
         "median_cycle_seconds": median(cycle_seconds) if cycle_seconds else None,
         "review_feedback_events": review_feedback,
         "off_ramped_tasks": off_ramped_tasks,
